@@ -19,9 +19,6 @@ use OCP\Files\Events\Node\NodeRenamedEvent;
 class Application extends App implements IBootstrap {
 	public const APP_ID = 'scs_manager_integration';
 
-	public const PLATFORM_SHARE_EXTERNAL_ID = 'scs-platform-share';
-	public const PLATFORM_SHARE_NAME = 'SCS-Share';
-
 	public function __construct() {
 		parent::__construct(self::APP_ID);
 	}

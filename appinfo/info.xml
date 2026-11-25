@@ -7,7 +7,7 @@
 	<description><![CDATA[Bridges the SCS Manager with Nextcloud Team Folders (Group Folders): register project folders with a stable machine name and editable display label, sync group ACLs, and expose a per-user OCS API for listing folders and reading activity inside them.
 
 Managed by SCS Manager. Users keep normal access to files inside project folders; renaming or deleting registrations is not offered in the Files UI.]]></description>
-	<version>0.2.0</version>
+	<version>0.3.0</version>
 	<licence>agpl</licence>
 	<author mail="scs@sammlungen.io">SODa SCS</author>
 	<namespace>ScsManagerIntegration</namespace>
@@ -17,9 +17,4 @@ Managed by SCS Manager. Users keep normal access to files inside project folders
 	<dependencies>
 		<nextcloud min-version="30" max-version="35"/>
 	</dependencies>
-
-	<commands>
-		<command>OCA\ScsManagerIntegration\Command\EnsurePlatformShareCommand</command>
-		<command>OCA\ScsManagerIntegration\Command\MigratePrivateScsShareCommand</command>
-	</commands>
 </info>

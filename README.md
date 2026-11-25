@@ -55,35 +55,14 @@ subject, e.g. `created_self`), `type`, `timestamp`, and `object`.
 }
 ```
 
-## Platform share
-
-```bash
-occ scs_manager_integration:ensure-platform-share --admin=admin -g admin -g keycloak-scs_user
-```
-
-Creates/registers Team Folder `SCS-Share` with `externalProjectId=scs-platform-share` and `machineName=scs-platform-share`.
-
-### Migrate private Skeleton SCS-Share (existing users)
-
-```bash
-occ scs_manager_integration:migrate-private-scs-share --dry-run --all
-occ scs_manager_integration:migrate-private-scs-share --all
-```
-
-Moves private home `SCS-Share` contents into the Team Folder under
-`SCS-Share/<uid>/`, then renames the private folder to
-`SCS-Share-legacy-YYYYMMDD` (never deletes). See the deployment plan
-`plans/06-scs-share-private-to-teamfolder.md`.
-
 ## Deploy
 
 1. Volume-mount this directory to `/var/www/html/custom_apps/scs_manager_integration`.
 2. Install and enable Team Folders, then this app. The post-install hook does both: `hooks/post-installation/install-scs-manager-integration.sh`.
-3. Optionally run `occ scs_manager_integration:ensure-platform-share`.
 
 `occ app:enable scs_manager_integration` alone does not install `groupfolders`. Without that app, folder registration cannot create a mount.
 
-If migrating from the former `scs_project_feeds` app: disable/remove the old app, enable this one, and re-run the platform-share command.
+If migrating from the former `scs_project_feeds` app: disable/remove the old app, then enable this one.
 
 If OCS `GET /folders` returns **500** and Nextcloud logs
 `Class "OCA\Scs_manager_integration\Controller\ApiController" does not exist`,
