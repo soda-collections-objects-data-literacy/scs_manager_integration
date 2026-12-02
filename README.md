@@ -58,7 +58,7 @@ subject, e.g. `created_self`), `type`, `timestamp`, and `object`.
 ## Deploy
 
 1. Volume-mount this directory to `/var/www/html/custom_apps/scs_manager_integration`.
-2. Install and enable Team Folders, then this app. The post-install hook does both: `hooks/post-installation/install-scs-manager-integration.sh`.
+2. Install and enable Team Folders, then this app. The post-install hook does both: `hooks/post-installation/22-install-scs-manager-integration.sh`.
 
 `occ app:enable scs_manager_integration` alone does not install `groupfolders`. Without that app, folder registration cannot create a mount.
 
